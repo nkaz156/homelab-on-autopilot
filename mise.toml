@@ -4,3 +4,15 @@ helm = "latest"
 helmfile = { version = "1.8.4", workflow = "releaser.yaml" }
 kubectl = "1.37.2"
 talosctl = "1.14.5"
+
+[env]
+KUBECONFIG = "{{ config_root }}/kubeconfig/kubeconfig"
+
+[tasks.plunger_kubeconfig]
+dir = "{{ config_root }}/topf/plunger"
+description = "Get a root config for Plunger"
+run = "topf kubeconfig > {{ config_root }}/kubeconfig/kubeconfig"
+
+[tasks.sync_flux]
+description = "Reconcile all flux kustomizations (ergo all apps)"
+run = "flux reconcile ks flux-system --with-source"
