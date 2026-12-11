@@ -7,3 +7,4 @@ namespace: openebs
 
 resources:
   - ./namespace.yaml
+  - ./openebs/
