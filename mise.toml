@@ -4,6 +4,7 @@ helm = "latest"
 helmfile = { version = "1.8.4", workflow = "releaser.yaml" }
 kubectl = "1.37.2"
 talosctl = "1.14.5"
+uv = "0.10.4"
 
 [env]
 KUBECONFIG = "{{ config_root }}/kubeconfig/kubeconfig"
@@ -16,3 +17,7 @@ run = "topf kubeconfig > {{ config_root }}/kubeconfig/kubeconfig"
 [tasks.sync_flux]
 description = "Reconcile all flux kustomizations (ergo all apps)"
 run = "flux reconcile ks flux-system --with-source"
+
+[tasks.serve-zen]
+description = "Run a zensical server to render the documentation"
+run = "uv run zensical serve"
