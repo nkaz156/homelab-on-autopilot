@@ -11,6 +11,9 @@ spec:
     name: openebs
 
   values:
+    localpv-provisioner:
+      localpv:
+        basePath: /var/mnt/openebs/localpv-provisioner/
     alloy: {enabled: false}
     loki: {enabled: false}
     engines:
