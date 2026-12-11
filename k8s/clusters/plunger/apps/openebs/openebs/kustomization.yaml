@@ -5,4 +5,4 @@ kind: Kustomization
 
 resources:
   - ./app.ks.yaml
-  # - ./
+  - ./storage.ks.yaml
